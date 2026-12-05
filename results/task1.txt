@@ -1,0 +1,27 @@
+Task 1: value iteration, v_0 = 0, tolerance eta = 1e-10
+Sweeps until stop: 206
+Final value v(x0 = 100) = 7.434185
+Greedy portfolio at x0: Gro100
+q(x0, a): Def50=7.398399, Bal50=7.389934, Gro50=7.394557, One50=7.406321, Bal100=7.419398, Gro100=7.434185, Two100=7.410414
+
+wealth   v(x)        greedy portfolio
+    50   2.370992   One50
+    55   3.320208   Def50
+    60   4.085741   Def50
+    65   4.714150   Def50
+    70   5.262729   One50
+    75   5.733432   One50
+    80   6.156768   One50
+    85   6.518744   One50
+    90   6.859310   One50
+    95   7.145123   One50
+   100   7.434185   Gro100
+   105   7.666146   Gro100
+   110   7.867791   Gro100
+   115   8.044101   Gro100
+   120   8.198758   Gro100
+   125   8.334891   Gro100
+   130   8.454075   Gro100
+   135   8.556874   Gro100
+   140   8.641923   Bal100
+   145   8.708785   Def50

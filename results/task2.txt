@@ -1,0 +1,50 @@
+Task 2: policy iteration
+Initial policy pi_0: Def50 at every wealth level
+Evaluation: exact linear solve of (I - gamma P_pi) v = r_pi; tie tolerance 1e-12
+Policy unchanged after 3 improvement rounds (pi_3 = pi_4)
+
+Figure 2 data: round j, v_{pi_j}(x0), states changed by the next improvement
+  j=0   7.174975   13
+  j=1   7.418165   2
+  j=2   7.432982   1
+  j=3   7.434185   0
+Largest evaluation residual max|v - (r_pi + gamma P_pi v)| over all rounds: 1.8e-15
+
+Table 1: portfolios at selected wealth levels
+  wealth   initial (pi_0)   after 1st improvement (pi_1)   final (pi_3)
+      50   Def50            One50                          One50
+      60   Def50            Def50                          Def50
+      80   Def50            Def50                          One50
+     100   Def50            Gro100                         Gro100
+     140   Def50            Bal100                         Bal100
+     145   Def50            Def50                          Def50
+
+All policy rounds (one column per round):
+  wealth   pi_0       pi_1       pi_2       pi_3      v_final(x)
+      50   Def50      One50      One50      One50     2.370992
+      55   Def50      Def50      Def50      Def50     3.320208
+      60   Def50      Def50      Def50      Def50     4.085741
+      65   Def50      Def50      Def50      Def50     4.714150
+      70   Def50      Def50      Def50      One50     5.262729
+      75   Def50      Def50      One50      One50     5.733432
+      80   Def50      Def50      One50      One50     6.156768
+      85   Def50      One50      One50      One50     6.518744
+      90   Def50      One50      One50      One50     6.859310
+      95   Def50      One50      One50      One50     7.145123
+     100   Def50      Gro100     Gro100     Gro100    7.434185
+     105   Def50      Gro100     Gro100     Gro100    7.666146
+     110   Def50      Gro100     Gro100     Gro100    7.867791
+     115   Def50      Gro100     Gro100     Gro100    8.044101
+     120   Def50      Gro100     Gro100     Gro100    8.198758
+     125   Def50      Gro100     Gro100     Gro100    8.334891
+     130   Def50      Gro100     Gro100     Gro100    8.454075
+     135   Def50      Gro100     Gro100     Gro100    8.556874
+     140   Def50      Bal100     Bal100     Bal100    8.641923
+     145   Def50      Def50      Def50      Def50     8.708785
+
+Comparison with Task 1 (value iteration, eta = 1e-10):
+  v_PI(x0) = 7.434185,  v_VI(x0) = 7.434185
+  max over the grid |v_VI(x) - v_PI(x)| = 8.32e-10   (bound gamma/(1-gamma)*eta = 9.0e-10)
+  The two methods choose the same portfolio at all 20 wealth levels (no ties).
+  Smallest gap between the best and second-best q over the grid: 1.76e-03
+Benchmark for Task 3: v*(x0) = 7.434185

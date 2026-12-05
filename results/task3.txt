@@ -1,0 +1,58 @@
+Task 3: first-visit Monte Carlo control
+Benchmark (policy iteration): v*(x0) = 7.434185, optimal portfolio at x0: Gro100
+  mean weeks to exit from x0 under the optimal policy (known law): 111.5
+  gap of the three untrained policies (n = 0): 0.25921, 0.25890, 0.25724
+Settings: q-hat_0 = 0; initial greedy portfolio Def50 at every wealth level; ties -> first in menu
+  exploring starts: (X0, A0) uniform over the 110 feasible pairs, seed 6832
+  eps-greedy: start at x0 = 100, eps = [0.05, 0.2], seeds [6833, 6834]
+  training budget: 300000 episodes per run; checkpoints [100, 300, 1000, 3000, 10000, 30000, 100000, 300000]
+
+Figure 3 data: optimality gap v*(x0) - v_{pi_n}(x0) and greedy portfolio g_n(x0)
+          n   Exploring starts             eps-greedy, eps = 0.05       eps-greedy, eps = 0.2     
+        100   0.26571  One50               0.23595  Two100              0.24516  Bal100           
+        300   0.25404  Two100              0.20437  One50               0.24829  Gro50            
+       1000   0.10228  One50               0.23001  One50               0.17208  Gro100           
+       3000   0.16732  One50               0.17821  One50               0.16312  Bal100           
+      10000   0.12864  One50               0.04132  Gro100              0.12006  Gro100           
+      30000   0.01968  Gro100              0.03257  Gro100              0.07985  Gro100           
+     100000   0.01988  Gro100              0.02846  Gro100              0.07955  Gro100           
+     300000   0.01438  Gro100              0.02800  Gro100              0.06504  Gro100           
+  (exploring starts is evaluated with its greedy policy; eps-greedy keeps its exploration)
+
+Training statistics
+  Exploring starts       mean episode length 120.5 weeks; fewest first visits of a pair 2629; final greedy portfolio equals the optimal one at 16 of 20 wealth levels
+  eps-greedy, eps = 0.05 mean episode length 103.9 weeks; fewest first visits of a pair 394; final greedy portfolio equals the optimal one at 13 of 20 wealth levels
+  eps-greedy, eps = 0.2  mean episode length 81.3 weeks; fewest first visits of a pair 1917; final greedy portfolio equals the optimal one at 16 of 20 wealth levels
+
+Final greedy portfolios g_N(x)
+  wealth   optimal    Exploring starts         eps-greedy, eps = 0.05   eps-greedy, eps = 0.2 
+      50   One50      One50                    One50                    One50                 
+      55   Def50      Def50                    Def50                    Def50                 
+      60   Def50      One50                    Def50                    Def50                 
+      65   Def50      Def50                    One50                    Def50                 
+      70   One50      One50                    Gro50                    One50                 
+      75   One50      One50                    One50                    One50                 
+      80   One50      One50                    Gro50                    One50                 
+      85   One50      One50                    One50                    One50                 
+      90   One50      One50                    One50                    One50                 
+      95   One50      One50                    One50                    One50                 
+     100   Gro100     Gro100                   Gro100                   Gro100                
+     105   Gro100     Gro100                   Gro100                   Gro100                
+     110   Gro100     Gro100                   Gro100                   Gro100                
+     115   Gro100     Gro100                   Gro100                   Gro100                
+     120   Gro100     Gro100                   Gro100                   Gro100                
+     125   Gro100     Bal100                   Gro100                   Bal100                
+     130   Gro100     Gro100                   Bal100                   Def50                 
+     135   Gro100     Bal100                   Bal50                    Bal50                 
+     140   Bal100     Bal100                   Bal50                    Bal50                 
+     145   Def50      Bal50                    Bal50                    Def50                 
+
+Table 2: exit outcomes from x0 (N = 100000 fresh episodes per final policy, seed 6835)
+  policy                             fraction Y_tau<L   fraction Y_tau>=H  mean tau (weeks)
+  Greedy after exploring starts      1.0000             0.0000             145.84
+  eps-greedy, eps = 0.05             0.9790             0.0209             108.53
+  eps-greedy, eps = 0.2              0.9611             0.0389             84.74
+For reference, the same quantities computed exactly from the known law:
+  Greedy after exploring starts      1.0000             0.0000             144.76
+  eps-greedy, eps = 0.05             0.9784             0.0216             108.34
+  eps-greedy, eps = 0.2              0.9596             0.0404             84.62
